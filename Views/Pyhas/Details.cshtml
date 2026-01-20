@@ -1,0 +1,32 @@
+﻿@model Pidu_proov.Models.Pyha
+
+@{
+    ViewBag.Title = "Detailid";
+}
+
+<h2>Detailid</h2>
+
+<div>
+    <h4>Pühad</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt>
+            @Html.DisplayNameFor(model => model.Nimetus)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Nimetus)
+        </dd>
+
+        <dt>
+            @Html.DisplayNameFor(model => model.Kuupaev)
+        </dt>
+        <dd>
+            @Html.DisplayFor(model => model.Kuupaev)
+        </dd>
+    </dl>
+</div>
+
+<p>
+    @Html.ActionLink("Muuda", "Edit", new { id = Model.Id }, new { @class = "btn btn-warning me-2" })
+    @Html.ActionLink("Tagasi nimekirja", "Index", null, new { @class = "btn btn-secondary" })
+</p>

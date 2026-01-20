@@ -1,0 +1,48 @@
+﻿@model Pidu_proov.Models.IndexViewModel
+@{
+    ViewBag.Title = "Haldamine"; // "Управление"
+}
+
+<main aria-labelledby="title">
+    <h2 id="title">@ViewBag.Title.</h2>
+
+    <p class="text-success">@ViewBag.StatusMessage</p>
+    <div>
+        <h4>Muuda oma konto seadeid</h4> @* "Изменить настройки аккаунта" *@
+        <hr />
+        <dl class="dl-horizontal">
+            <dt>Parool:</dt> @* "Пароль:" *@
+            <dd>
+                [
+                @if (Model.HasPassword)
+                {
+                    @Html.ActionLink("Muuda oma parool", "Muuda oma parool") @* "Изменить пароль" *@
+                }
+                else
+                {
+                    @Html.ActionLink("Loo", "Parooli määramine") @* "Создать" *@
+                }
+                ]
+            </dd>
+
+            <dt>Välised sisselogimised:</dt> @* "Внешние логины:" *@
+            <dd>
+                @Model.Logins.Count [
+                @Html.ActionLink("Haldamine", "HaldusLogimised") ] @* "Управление" *@
+            </dd>
+
+            @*
+                Двухфакторная аутентификация (SMS/доп. проверки)
+            *@
+            <dt>Kahefaktoriline autentimine:</dt> @* "Двухфакторная аутентификация:" *@
+            <dd>
+                <p>
+                    Kahefaktorilise autentimise pakkujaid ei ole konfigureeritud.
+                    Vaadake <a href="https://go.microsoft.com/fwlink/?LinkId=403804">seda artiklit</a>,
+                    et saada lisateavet selle ASP.NET-rakenduse seadistamise kohta kahefaktorilise autentimise toetamiseks.
+                </p>
+                @* Тут можно раскомментировать блок для включения/отключения 2FA после настройки *@
+            </dd>
+        </dl>
+    </div>
+</main>

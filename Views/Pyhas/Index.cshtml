@@ -1,0 +1,44 @@
+﻿@model IEnumerable<Pidu_proov.Models.Pyha>
+
+@{
+    ViewBag.Title = "Indeks";
+}
+
+<h2>Indeks</h2>
+
+<p>
+    @Html.ActionLink("Loo uus", "Create", null, new { @class = "btn btn-outline-primary" })
+</p>
+
+<table class="table table-striped">
+    <thead class="table-dark">
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.Nimetus)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.Kuupaev)
+            </th>
+            <th>Tegevused</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Nimetus)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Kuupaev)
+                </td>
+                <td>
+                    @Html.ActionLink("Muuda", "Edit", "Pyhas", new { id = item.Id }, new { @class = "btn btn-sm btn-warning me-1" }) |
+                    @Html.ActionLink("Detailid", "Details", "Pyhas", new { id = item.Id }, new { @class = "btn btn-sm btn-info me-1" }) |
+                    @Html.ActionLink("Kustuta", "Delete", "Pyhas", new { id = item.Id }, new { @class = "btn btn-sm btn-danger" })
+
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
